@@ -13,7 +13,7 @@ Open to Data Analyst / Junior Data Scientist / BI roles in the Tel Aviv–Herzli
 ### 🌿 Energium — Wind Forecast Correction (Energinet, Denmark) | **Deployed End-to-End ML Demo (Historical Data)**
 Residual learning (LightGBM) correcting Energinet's official day-ahead wind forecast.
 - **Test set (Jan 2026):** MAE **102.85 MWh** vs 645.24 MWh baseline (**84.06% lower error**).
-- **Leakage fix:** `gap=168` in Walk-Forward CV; 20 features; independently verified by `check_mae.py` (difference 0.0000).
+- **Validation & Leakage controls:** `gap=168` in Walk-Forward CV as a conservative guard around `lag_168h`; fixed rolling/diff leakage with `actual.shift(1)`; 20 features; independently verified by `check_mae.py` (difference 0.0000).
 - **Up-Ramp hours** (n=242): mean bias +760.23 → +9.77 MWh; MAE 788.42 → 161.92 MWh.
 - **Deployed:** FastAPI (Docker) on Fly.io, Swagger UI, Streamlit dashboard, GitHub Actions CI/CD (historical Jan 2026 test set).
 - **Limitations:** DK1 only (DK2 out of scope); residual serial correlation (Ljung-Box p<0.0001); distribution drift +61% train→test; curtailment removed.
